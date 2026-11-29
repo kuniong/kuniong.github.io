@@ -30,7 +30,7 @@ PUBLICATIONS = [
         "category": "journal",
         "title": "Opt-In Queue Regulation via Coarse Correlated Equilibrium",
         "authors": "Hung Q. Nguyen",
-        "venue": "European Journal of Operational Research, 2026 (to appear)",
+        "venue": "European Journal of Operational Research, 2026 (in press)",
         "note": "Examines opt-in queue regulation through coarse correlated equilibrium.",
         "doi": "https://doi.org/10.1016/j.ejor.2026.11.018",
         "code": "https://github.com/kuniong/coarse_correlated_equilibrium",
