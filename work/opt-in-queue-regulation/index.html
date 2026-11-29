@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://kuniong.github.io/work/opt-in-queue-regulation/">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/main.css?v=cd446a0f0a">
-  <link rel="stylesheet" href="/assets/css/queue-story.css?v=b3ded1d58c">
+  <link rel="stylesheet" href="/assets/css/queue-story.css?v=fbd0011c49">
 
 </head>
 <body class="">
@@ -112,8 +112,67 @@
 
     <p>If you join now and get the last free table, joining made sense for you. But the next diner may have to wait an entire sitting. That extra wait rarely enters your calculation. An admission fee is one way to account for it. My paper asks whether a platform can coordinate arrivals without charging a fee, using recommendations that customers find worth accepting.</p>
 
-    <h2>When do you get to say no?</h2>
-    <p>Think of two versions of the restaurant app. One says, “We recommend a callback, but you can still join the line.” The other asks, “Would you like to use our digital waiting list?” before it assigns you a channel. If you enroll and receive a callback token, you can’t exchange it for immediate entry. These sound like small differences in the interface. They change what advice the restaurant can credibly give.</p>
+    <h2 id="strategic-decisions">Three ways of thinking about strategic decisions</h2>
+    <p>Game theory offers three useful concepts for understanding this problem: Nash equilibrium, correlated equilibrium (CE), and coarse correlated equilibrium (CCE).</p>
+    <p>The essential difference lies in <em>when</em> customers make decisions and how they respond to recommendations.</p>
+
+    <p class="comparison-hint">Scroll the table sideways to compare all three equilibria.</p>
+    <div class="equilibrium-comparison" role="region" aria-label="Equilibrium comparison table" tabindex="0">
+      <table aria-labelledby="strategic-decisions">
+        <thead>
+          <tr>
+            <th scope="col">Point of comparison</th>
+            <th scope="col">Nash equilibrium</th>
+            <th scope="col">Correlated equilibrium (CE)</th>
+            <th scope="col">Coarse correlated equilibrium (CCE)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Basic idea</th>
+            <td>Decide for yourself</td>
+            <td>Receive advice, then decide</td>
+            <td>Decide whether to participate before receiving advice</td>
+          </tr>
+          <tr>
+            <th scope="row">Role of a mediator</th>
+            <td>No mediator is required</td>
+            <td>Provides recommendations</td>
+            <td>Coordinates actions through a participation protocol</td>
+          </tr>
+          <tr>
+            <th scope="row">When alternatives are evaluated</th>
+            <td>When making an individual decision</td>
+            <td>After seeing the recommendation</td>
+            <td>Before seeing the recommendation</td>
+          </tr>
+          <tr>
+            <th scope="row">Customer’s question</th>
+            <td>What is best for me?</td>
+            <td>Is following this particular advice best for me?</td>
+            <td>Is participating in this system worthwhile overall?</td>
+          </tr>
+          <tr>
+            <th scope="row">Queueing example</th>
+            <td>Decide whether to enter a restaurant queue</td>
+            <td>Receive an app notification but remain free to ignore it</td>
+            <td>Enroll in a digital waiting system with gated access</td>
+          </tr>
+          <tr>
+            <th scope="row">Incentive requirement</th>
+            <td>Individual best response</td>
+            <td>Every recommendation must be worth following</td>
+            <td>Participation must be worthwhile in expectation</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Nash equilibrium has long been central to strategic queueing research. More recently, researchers have used correlated equilibrium to design recommendation systems that coordinate customer decisions.</p>
+    <p>However, these approaches do not fully capture a distinctive feature of many modern digital services: customers may voluntarily enter a protocol before receiving personalized instructions, after which switching between service channels is restricted.</p>
+    <p>A virtual waiting-room token, for example, may not allow a customer to bypass the queue simply because they dislike their assigned waiting time.</p>
+    <p>This is where coarse correlated equilibrium offers a different perspective. Rather than requiring every individual recommendation to be the customer’s preferred choice, CCE asks whether participating in the entire system is at least as attractive as choosing any fixed alternative action in advance.</p>
+    <p>Crucially, opting in alone is not sufficient. The design of the interface must also restrict switching between protocol actions after recommendations are revealed.</p>
 
     <figure class="diagram eq-diagram" id="figure-2">
   <figcaption><span class="fig-no">Figure 02</span> Three ways a customer can decide</figcaption>
@@ -155,8 +214,6 @@
     <p class="eq-question"><em>“Before knowing the advice, is this system worth participating in?”</em></p>
   </section>
 </figure>
-
-    <p>Under CE, each message must pass its own test: <em>now that I know the advice, should I follow it?</em> Under CCE, the test comes earlier: <em>before I know the advice, am I better off enrolling than choosing any one action in advance?</em> A voluntary sign-up button alone does not make the second model appropriate. If a callback token still lets you join immediately, you can reconsider after seeing the message, and that matters.</p>
 
     <h2>A callback moves demand; it doesn’t erase it</h2>
     <p>Imagine an empty doorway just after the app has issued a dozen callbacks. Sending one more diner away might look harmless. But when those diners return, the doorway may be the busiest place in the restaurant. The value of a callback today depends on whom the platform admits while you’re away. The model therefore tracks the active queue and the callback pool together.</p>
