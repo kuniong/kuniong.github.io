@@ -27,18 +27,7 @@
     <h2>When do you get to say no?</h2>
     <p>Think of two versions of the restaurant app. One says, “We recommend a callback, but you can still join the line.” The other asks, “Would you like to use our digital waiting list?” before it assigns you a channel. If you enroll and receive a callback token, you can’t exchange it for immediate entry. These sound like small differences in the interface. They change what advice the restaurant can credibly give.</p>
 
-    <figure class="diagram timing">
-      <figcaption><span class="fig-no">Figure 02</span> Three ways a customer can decide</figcaption>
-      <dl>
-        <dt>Nash equilibrium</dt>
-        <dd><span>Observe or infer congestion</span><b aria-hidden="true">→</b><span>Choose your own best action</span></dd>
-        <dt>Correlated equilibrium (CE)</dt>
-        <dd><span>Receive a private recommendation</span><b aria-hidden="true">→</b><span>Decide whether to follow it or switch</span></dd>
-        <dt>Coarse correlated equilibrium (CCE)</dt>
-        <dd><span>Opt in before seeing the advice</span><b aria-hidden="true">→</b><span>Receive and use the assigned channel</span></dd>
-      </dl>
-      <p class="figure-note">In the opt-in model, a customer can instead opt out and choose independently. Once enrolled, switching between the protocol’s actions is restricted.</p>
-    </figure>
+    {% include "queue-equilibria.html" %}
 
     <p>Under CE, each message must pass its own test: <em>now that I know the advice, should I follow it?</em> Under CCE, the test comes earlier: <em>before I know the advice, am I better off enrolling than choosing any one action in advance?</em> A voluntary sign-up button alone does not make the second model appropriate. If a callback token still lets you join immediately, you can reconsider after seeing the message, and that matters.</p>
 

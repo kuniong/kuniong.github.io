@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://kuniong.github.io/work/opt-in-queue-regulation/">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/main.css?v=cd446a0f0a">
-  <link rel="stylesheet" href="/assets/css/queue-story.css?v=ae38f4627e">
+  <link rel="stylesheet" href="/assets/css/queue-story.css?v=87fbd5342c">
 
 </head>
 <body class="">
@@ -115,18 +115,46 @@
     <h2>When do you get to say no?</h2>
     <p>Think of two versions of the restaurant app. One says, “We recommend a callback, but you can still join the line.” The other asks, “Would you like to use our digital waiting list?” before it assigns you a channel. If you enroll and receive a callback token, you can’t exchange it for immediate entry. These sound like small differences in the interface. They change what advice the restaurant can credibly give.</p>
 
-    <figure class="diagram timing">
-      <figcaption><span class="fig-no">Figure 02</span> Three ways a customer can decide</figcaption>
-      <dl>
-        <dt>Nash equilibrium</dt>
-        <dd><span>Observe or infer congestion</span><b aria-hidden="true">→</b><span>Choose your own best action</span></dd>
-        <dt>Correlated equilibrium (CE)</dt>
-        <dd><span>Receive a private recommendation</span><b aria-hidden="true">→</b><span>Decide whether to follow it or switch</span></dd>
-        <dt>Coarse correlated equilibrium (CCE)</dt>
-        <dd><span>Opt in before seeing the advice</span><b aria-hidden="true">→</b><span>Receive and use the assigned channel</span></dd>
-      </dl>
-      <p class="figure-note">In the opt-in model, a customer can instead opt out and choose independently. Once enrolled, switching between the protocol’s actions is restricted.</p>
-    </figure>
+    <figure class="diagram eq-diagram" id="figure-2">
+  <figcaption><span class="fig-no">Figure 02</span> Three ways a customer can decide</figcaption>
+
+  <section class="eq-panel">
+    <h3>Nash equilibrium</h3>
+    <p class="eq-subtitle">Independent decision-making</p>
+    <div class="eq-flow">
+      <div class="eq-step"><span>Observe or infer<br>congestion</span></div>
+      <span class="eq-arrow" aria-hidden="true"></span>
+      <div class="eq-step eq-decision"><span><strong>Choose your own</strong> best action</span></div>
+    </div>
+    <p class="eq-question"><em>“What should I do?”</em></p>
+  </section>
+
+  <section class="eq-panel eq-ce">
+    <h3>Correlated equilibrium (CE)</h3>
+    <p class="eq-subtitle">Recommendation first, decision second</p>
+    <div class="eq-flow">
+      <div class="eq-step"><span>Receive personalized recommendation</span></div>
+      <span class="eq-arrow" aria-hidden="true"></span>
+      <div class="eq-step eq-decision"><span><strong>Follow or switch</strong> to another action</span></div>
+    </div>
+    <p class="eq-question"><em>“Now that I know the advice, should I follow it?”</em></p>
+  </section>
+
+  <section class="eq-panel eq-cce">
+    <h3>Coarse correlated equilibrium (CCE)</h3>
+    <p class="eq-subtitle">Participation decision first, recommendation second</p>
+    <div class="eq-flow">
+      <div class="eq-step eq-decision"><span><strong>Opt in</strong> to the protocol</span></div>
+      <span class="eq-arrow" aria-hidden="true"></span>
+      <div class="eq-step"><span>Receive assigned recommendation</span></div>
+      <span class="eq-arrow" aria-hidden="true"></span>
+      <div class="eq-step"><span>Follow assigned action channel</span></div>
+      <div class="eq-alternative"><span>Opt out and<br>choose independently</span></div>
+      <div class="eq-restriction">Switching between protocol actions is restricted</div>
+    </div>
+    <p class="eq-question"><em>“Before knowing the advice, is this system worth participating in?”</em></p>
+  </section>
+</figure>
 
     <p>Under CE, each message must pass its own test: <em>now that I know the advice, should I follow it?</em> Under CCE, the test comes earlier: <em>before I know the advice, am I better off enrolling than choosing any one action in advance?</em> A voluntary sign-up button alone does not make the second model appropriate. If a callback token still lets you join immediately, you can reconsider after seeing the message, and that matters.</p>
 
