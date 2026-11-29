@@ -10,7 +10,6 @@ ENV = Environment(
     loader=FileSystemLoader(ROOT / "templates"),
     autoescape=select_autoescape(["html", "xml"]),
 )
-BASE = ENV.get_template("base.html")
 
 
 def asset_version() -> str:
@@ -35,6 +34,7 @@ PUBLICATIONS = [
         "note": "Examines opt-in queue regulation through coarse correlated equilibrium.",
         "doi": "https://doi.org/10.1016/j.ejor.2026.11.018",
         "code": "https://github.com/kuniong/coarse_correlated_equilibrium",
+        "detail": "/work/opt-in-queue-regulation/",
     },
     {
         "year": "2026",
@@ -266,12 +266,12 @@ def page_hero(eyebrow: str, title: str, lead: str, meta: str = "") -> str:
     """
 
 
-def render(path: str, *, title: str, description: str, current: str, body: str, body_class: str = "") -> None:
+def render(path: str, *, title: str, description: str, current: str, body: str = "", body_class: str = "", template: str = "base.html", **context) -> None:
     output = ROOT / path.lstrip("/")
     if output.suffix != ".html":
         output = output / "index.html"
     output.parent.mkdir(parents=True, exist_ok=True)
-    html = BASE.render(
+    html = ENV.get_template(template).render(
         title=title,
         description=description,
         current=current,
@@ -279,6 +279,7 @@ def render(path: str, *, title: str, description: str, current: str, body: str, 
         body_class=body_class,
         path="/" if path in ("", "/", "index.html") else f"/{path.strip('/')}/",
         asset_version=asset_version(),
+        **context,
     )
     output.write_text(html, encoding="utf-8")
 
@@ -677,6 +678,12 @@ def case_page(slug: str, *, case_type: str, title: str, lead: str, meta: list[st
 
 
 def build_cases() -> None:
+    paper = next(p for p in PUBLICATIONS if p.get("detail") == "/work/opt-in-queue-regulation/")
+    render(
+        paper["detail"], current="publications", template="opt-in-queue.html", paper=paper,
+        title="Beyond Waiting in Line: How Game Theory Can Help Us Design Smarter Queues — Hung Q. Nguyen",
+        description="At a restaurant, in a virtual waiting room, or on hold: what changes when customers opt in before learning whether to join, defer, or leave?",
+    )
     case_page(
         "passenger-taxi",
         case_type="Research story · Queueing theory & game theory",
@@ -876,6 +883,7 @@ def build_misc() -> None:
     # The Reservoir operations page is retained but intentionally omitted from discovery and the sitemap.
     urls = ["", "research/", "publications/", "projects/", "teaching/", "experience/", "cv/", "work/passenger-taxi/", "work/supply-demand/", "work/speed-enforcement/", "work/facial-recognition-ticket-gates/", "work/matching-queue/", "work/inventory-optimization/", "work/ecommerce-decision-systems/"]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    urls.append("work/opt-in-queue-regulation/")
     sitemap += [f"  <url><loc>https://kuniong.github.io/{u}</loc></url>" for u in urls]
     sitemap.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block extra_head %}
+  <link rel="stylesheet" href="/assets/css/queue-story.css">
+{% endblock %}
+{% block content %}
+<article class="queue-story">
+  <header class="case-hero">
+    <div class="container story-intro">
+      <div>
+        <div class="case-type"><a href="/publications/">Publications</a> / Research story</div>
+        <h1>Beyond Waiting in Line: How Game Theory Can Help Us Design Smarter Queues</h1>
+        <p class="case-lead">A restaurant can offer you a place in line or a callback. Does it matter whether you agree to its rules before or after you find out which one you get?</p>
+        <p class="case-meta">{{ paper.authors }} · European Journal of Operational Research · {{ paper.year }}</p>
+      </div>
+      <img src="/assets/img/opt-in-queue/restaurant.jpg" width="1536" height="1024" alt="Diners line up outside a restaurant beneath a sign that reads “Place in line.”">
+    </div>
+  </header>
+
+  <div class="narrow case-copy story-copy">
+    <h2>A table for two on a Saturday night</h2>
+    <p>You reach your favorite restaurant and scan the code by the door. The app might invite you to join the line, offer to call you back while you wait elsewhere, or suggest coming another evening. You can see the people at the door. What you can’t see are the diners walking around the neighborhood with a callback pending. The app knows about both groups.</p>
+
+    <figure class="diagram">
+      <figcaption><span class="fig-no">Figure 01</span> Three choices at the door</figcaption>
+      <p class="flow-origin">An arriving customer meets a platform that observes both queues.</p>
+      <div class="choices">
+        <div><strong>Join</strong><span>Enter the active queue for service.</span></div>
+        <div><strong>Defer</strong><span>Enter the callback pool; return to the active queue later.</span></div>
+        <div><strong>Balk</strong><span>Leave without receiving service.</span></div>
+      </div>
+    </figure>
+
+    <p>If you join now and get the last free table, joining made sense for you. But the next diner may have to wait an entire sitting. That extra wait rarely enters your calculation. An admission fee is one way to account for it. My paper asks whether a platform can coordinate arrivals without charging a fee, using recommendations that customers find worth accepting.</p>
+
+    <h2>When do you get to say no?</h2>
+    <p>Think of two versions of the restaurant app. One says, “We recommend a callback, but you can still join the line.” The other asks, “Would you like to use our digital waiting list?” before it assigns you a channel. If you enroll and receive a callback token, you can’t exchange it for immediate entry. These sound like small differences in the interface. They change what advice the restaurant can credibly give.</p>
+
+    <figure class="diagram timing">
+      <figcaption><span class="fig-no">Figure 02</span> Three ways a customer can decide</figcaption>
+      <dl>
+        <dt>Nash equilibrium</dt>
+        <dd><span>Observe or infer congestion</span><b aria-hidden="true">→</b><span>Choose your own best action</span></dd>
+        <dt>Correlated equilibrium (CE)</dt>
+        <dd><span>Receive a private recommendation</span><b aria-hidden="true">→</b><span>Decide whether to follow it or switch</span></dd>
+        <dt>Coarse correlated equilibrium (CCE)</dt>
+        <dd><span>Opt in before seeing the advice</span><b aria-hidden="true">→</b><span>Receive and use the assigned channel</span></dd>
+      </dl>
+      <p class="figure-note">In the opt-in model, a customer can instead opt out and choose independently. Once enrolled, switching between the protocol’s actions is restricted.</p>
+    </figure>
+
+    <p>Under CE, each message must pass its own test: <em>now that I know the advice, should I follow it?</em> Under CCE, the test comes earlier: <em>before I know the advice, am I better off enrolling than choosing any one action in advance?</em> A voluntary sign-up button alone does not make the second model appropriate. If a callback token still lets you join immediately, you can reconsider after seeing the message, and that matters.</p>
+
+    <h2>A callback moves demand; it doesn’t erase it</h2>
+    <p>Imagine an empty doorway just after the app has issued a dozen callbacks. Sending one more diner away might look harmless. But when those diners return, the doorway may be the busiest place in the restaurant. The value of a callback today depends on whom the platform admits while you’re away. The model therefore tracks the active queue and the callback pool together.</p>
+
+    <figure class="story-photo">
+      <img src="/assets/img/opt-in-queue/digital-waiting.jpg" width="1500" height="818" loading="lazy" alt="People standing in a physical line, contrasted with people waiting elsewhere for a notification on their phones.">
+      <figcaption>A digital waiting room changes where people wait. It does not make their waiting time costless.</figcaption>
+    </figure>
+
+    <h2>What the paper proves</h2>
+    <p>Take any recommendation policy that customers would follow <em>message by message</em>. Before seeing a message, those same customers cannot gain by ignoring the policy in favor of one fixed action. Every CE-feasible policy therefore passes the CCE test as well. The reverse need not hold: an occasional unwelcome assignment can be part of an arrangement a customer would willingly choose in advance.</p>
+
+    <figure class="diagram">
+      <figcaption><span class="fig-no">Figure 03</span> Which policies can the platform use?</figcaption>
+      <div class="feasible-outer">
+        <strong>CCE-feasible policies</strong>
+        <span>Participation is worthwhile before the assignment.</span>
+        <div class="feasible-inner"><strong>CE-feasible policies</strong><span>Each recommendation is worth following after it arrives.</span></div>
+      </div>
+      <p class="figure-note">Theorem 2: maximizing welfare over the larger set can do no worse. The two optima can also be equal; a strict improvement is not guaranteed.</p>
+    </figure>
+
+    <h2>What happened in the numerical experiments?</h2>
+    <p><strong>The better-performing policy used fewer callbacks.</strong> In the cases studied, the CCE policy achieved higher welfare than the CE policy while sending substantially fewer customers to the callback pool. It admitted more arrivals directly and advised more to leave when conditions were unfavorable. It did not treat “wait elsewhere” as the default for everyone who should not enter now.</p>
+    <p><strong>Who got a callback mattered more than how quickly callbacks came.</strong> Across the callback speeds tested, the CCE policy’s performance was comparatively stable. But when waiting elsewhere became more costly for customers, its welfare advantage shrank. A diner who can run an errand and a diner who must stay by the door experience the same callback very differently.</p>
+
+    <h2>What this means for a waiting-room designer</h2>
+    <p>Before shortening the callback interval, ask what customers agree to, what they know at that moment, and what happens if they decline. Consider a support center: callers deciding whether to enroll need to know if accepting a callback means giving up their place on hold. That rule is part of the service, not just wording on a screen.</p>
+    <p>The findings come from a mathematical queueing model and numerical experiments, not a field trial. A real implementation would also need to account for fairness, whether customers have a meaningful choice, and the cost of waiting outside the visible line.</p>
+
+    <footer class="story-source">
+      <h2>About the research</h2>
+      <p>{{ paper.authors }} ({{ paper.year }}). <cite>{{ paper.title }}</cite>. <em>European Journal of Operational Research</em>.</p>
+      <div class="pub-links"><a href="{{ paper.doi }}">Read the paper (DOI) ↗</a><a href="{{ paper.code }}">Code ↗</a><a href="/publications/">Back to Publications</a></div>
+    </footer>
+  </div>
+</article>
+{% endblock %}
