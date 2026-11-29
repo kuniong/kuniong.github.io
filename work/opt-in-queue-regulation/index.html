@@ -14,7 +14,7 @@
   <link rel="canonical" href="https://kuniong.github.io/work/opt-in-queue-regulation/">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/main.css?v=cd446a0f0a">
-  <link rel="stylesheet" href="/assets/css/queue-story.css">
+  <link rel="stylesheet" href="/assets/css/queue-story.css?v=d57bfaa7f9">
 
 </head>
 <body class="">
@@ -95,12 +95,23 @@
     <h2>What the paper proves</h2>
     <p>Take any recommendation policy that customers would follow <em>message by message</em>. Before seeing a message, those same customers cannot gain by ignoring the policy in favor of one fixed action. Every CE-feasible policy therefore passes the CCE test as well. The reverse need not hold: an occasional unwelcome assignment can be part of an arrangement a customer would willingly choose in advance.</p>
 
-    <figure class="diagram">
+    <figure class="diagram" id="figure-3">
       <figcaption><span class="fig-no">Figure 03</span> Which policies can the platform use?</figcaption>
-      <a href="/assets/img/opt-in-queue/feasible-policies.svg" title="View Figure 3 at full size">
-        <img src="/assets/img/opt-in-queue/feasible-policies.svg" width="765" height="479" loading="lazy" alt="The blue CE oval, where every message must be worth following, lies inside the green CCE oval, where participation must be worthwhile overall. A star outside CE but inside CCE marks additional design opportunities.">
-      </a>
-      <p class="figure-note">Theorem 2: maximizing welfare over the larger set can do no worse. The two optima can also be equal; a strict improvement is not guaranteed.</p>
+      <div class="policy-set">
+        <strong>CCE-feasible policies</strong>
+        <div class="policy-regions">
+          <div class="policy-subset">
+            <strong>CE-feasible policies</strong>
+            <span>Every message must be worth following.</span>
+          </div>
+          <div class="policy-opportunity">
+            <span class="policy-star" aria-hidden="true">★</span>
+            <span>Additional design opportunities</span>
+          </div>
+        </div>
+        <span class="policy-rule">Participation must be worthwhile overall.</span>
+      </div>
+      <p class="figure-note">Theorem 2: every CE-feasible policy is also CCE-feasible. Maximizing welfare over the larger set can do no worse, but the two optima can be equal.</p>
     </figure>
 
     <h2>What happened in the numerical experiments?</h2>

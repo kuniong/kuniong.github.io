@@ -681,6 +681,7 @@ def build_cases() -> None:
     paper = next(p for p in PUBLICATIONS if p.get("detail") == "/work/opt-in-queue-regulation/")
     render(
         paper["detail"], current="publications", template="opt-in-queue.html", paper=paper,
+        story_css_version=sha256((ROOT / "assets/css/queue-story.css").read_bytes()).hexdigest()[:10],
         title="Beyond Waiting in Line: How Game Theory Can Help Us Design Smarter Queues — Hung Q. Nguyen",
         description="At a restaurant, in a virtual waiting room, or on hold: what changes when customers opt in before learning whether to join, defer, or leave?",
     )
