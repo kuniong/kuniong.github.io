@@ -14,7 +14,7 @@ ENV = Environment(
 
 def asset_version() -> str:
     digest = sha256()
-    for asset in (ROOT / "assets/css/main.css", ROOT / "assets/js/main.js"):
+    for asset in (ROOT / "assets/css/main.css", ROOT / "assets/js/main.js", ROOT / "assets/js/analytics.js"):
         digest.update(asset.read_bytes())
     return digest.hexdigest()[:10]
 
@@ -879,12 +879,16 @@ def build_404() -> None:
 
 
 def build_misc() -> None:
+    render("privacy", title="Privacy and analytics — Hung Q. Nguyen",
+           description="How optional Google Analytics works on this site and how to change your choice.",
+           current="", template="privacy.html")
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
     (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://kuniong.github.io/sitemap.xml\n", encoding="utf-8")
     # The Reservoir operations page is retained but intentionally omitted from discovery and the sitemap.
     urls = ["", "research/", "publications/", "projects/", "teaching/", "experience/", "cv/", "work/passenger-taxi/", "work/supply-demand/", "work/speed-enforcement/", "work/facial-recognition-ticket-gates/", "work/matching-queue/", "work/inventory-optimization/", "work/ecommerce-decision-systems/"]
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     urls.append("work/opt-in-queue-regulation/")
+    urls.append("privacy/")
     sitemap += [f"  <url><loc>https://kuniong.github.io/{u}</loc></url>" for u in urls]
     sitemap.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")

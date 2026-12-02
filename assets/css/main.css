@@ -217,6 +217,15 @@ button { font: inherit; }
 .footer-links { display: flex; gap: 16px; }
 .footer-links a { color: #e2ecea; }
 .footer-links a:hover { color: #ffffff; }
+.footer-links [data-analytics-settings] { padding: 0; border: 0; background: none; font: inherit; color: #e2ecea; cursor: pointer; }
+.footer-links [data-analytics-settings]:hover { text-decoration: underline; }
+.analytics-choice { padding: 12px 0; background: var(--accent-soft); border-bottom: 1px solid var(--line); }
+.analytics-choice h2 { font: bold 1.1rem var(--serif); color: var(--text); margin: 0; }
+.analytics-choice p { font-size: .9rem; margin: .25rem 0; }
+.analytics-choice a { text-decoration: underline; }
+.analytics-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+.privacy-copy { padding-block: 2rem; }
+@media print { .analytics-choice { display: none; } }
 
 @media (max-width: 760px) {
   .container, .narrow { width: min(calc(100% - 28px), var(--max)); }

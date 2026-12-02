@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin">
   <title>CV — Hung Q. Nguyen</title>
   <meta name="description" content="Web curriculum vitae for Hung Q. Nguyen: research, education, appointments, publications, awards, funding, and peer-review activities.">
   <meta name="author" content="Hung Q. Nguyen">
@@ -13,7 +14,7 @@
   <meta property="og:url" content="https://kuniong.github.io/cv/">
   <link rel="canonical" href="https://kuniong.github.io/cv/">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/css/main.css?v=cd446a0f0a">
+  <link rel="stylesheet" href="/assets/css/main.css?v=565fb63a32">
 </head>
 <body class="cv-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -34,7 +35,19 @@
     </div>
   </header>
 
-  <main id="main">
+  <section id="analytics-choice" class="analytics-choice" aria-labelledby="analytics-heading" tabindex="-1" hidden>
+    <div class="container">
+      <h2 id="analytics-heading">Optional website analytics</h2>
+      <p>May I use Google Analytics cookies to understand visits, traffic sources, DOI clicks and PDF downloads? You can use the whole site without analytics. <a href="/privacy/">Privacy notice</a></p>
+      <p data-analytics-status></p>
+      <div class="analytics-actions">
+        <button type="button" class="button" data-choice="denied">Decline analytics</button>
+        <button type="button" class="button" data-choice="granted">Allow analytics</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="main" tabindex="-1">
     <section class="page-hero">
       <div class="container">
         <h1>Hung Q. Nguyen</h1>
@@ -95,9 +108,10 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© <span data-current-year></span> Hung Q. Nguyen</span>
-      <span class="footer-links"><a href="https://github.com/kuniong" rel="me">GitHub</a><a href="https://orcid.org/0000-0001-8934-0113" rel="me">ORCID</a><a href="mailto:nguyen.quoc.hung.xu@alumni.tsukuba.ac.jp">Email</a></span>
+      <span class="footer-links"><a href="https://github.com/kuniong" rel="me">GitHub</a><a href="https://orcid.org/0000-0001-8934-0113" rel="me">ORCID</a><a href="mailto:nguyen.quoc.hung.xu@alumni.tsukuba.ac.jp">Email</a><a href="/privacy/">Privacy</a><button type="button" data-analytics-settings aria-controls="analytics-choice" hidden>Analytics settings</button></span>
     </div>
   </footer>
-  <script src="/assets/js/main.js?v=cd446a0f0a" defer></script>
+  <script src="/assets/js/main.js?v=565fb63a32" defer></script>
+  <script src="/assets/js/analytics.js?v=565fb63a32" defer></script>
 </body>
 </html>

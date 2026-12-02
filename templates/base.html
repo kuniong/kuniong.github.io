@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin">
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}">
   <meta name="author" content="Hung Q. Nguyen">
@@ -34,14 +35,27 @@
     </div>
   </header>
 
-  <main id="main">{% block content %}{{ body }}{% endblock %}</main>
+  <section id="analytics-choice" class="analytics-choice" aria-labelledby="analytics-heading" tabindex="-1" hidden>
+    <div class="container">
+      <h2 id="analytics-heading">Optional website analytics</h2>
+      <p>May I use Google Analytics cookies to understand visits, traffic sources, DOI clicks and PDF downloads? You can use the whole site without analytics. <a href="/privacy/">Privacy notice</a></p>
+      <p data-analytics-status></p>
+      <div class="analytics-actions">
+        <button type="button" class="button" data-choice="denied">Decline analytics</button>
+        <button type="button" class="button" data-choice="granted">Allow analytics</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="main" tabindex="-1">{% block content %}{{ body }}{% endblock %}</main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© <span data-current-year></span> Hung Q. Nguyen</span>
-      <span class="footer-links"><a href="https://github.com/kuniong" rel="me">GitHub</a><a href="https://orcid.org/0000-0001-8934-0113" rel="me">ORCID</a><a href="mailto:nguyen.quoc.hung.xu@alumni.tsukuba.ac.jp">Email</a></span>
+      <span class="footer-links"><a href="https://github.com/kuniong" rel="me">GitHub</a><a href="https://orcid.org/0000-0001-8934-0113" rel="me">ORCID</a><a href="mailto:nguyen.quoc.hung.xu@alumni.tsukuba.ac.jp">Email</a><a href="/privacy/">Privacy</a><button type="button" data-analytics-settings aria-controls="analytics-choice" hidden>Analytics settings</button></span>
     </div>
   </footer>
   <script src="/assets/js/main.js?v={{ asset_version }}" defer></script>
+  <script src="/assets/js/analytics.js?v={{ asset_version }}" defer></script>
 </body>
 </html>
