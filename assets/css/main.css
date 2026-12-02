@@ -217,9 +217,6 @@ button { font: inherit; }
 .footer-links { display: flex; gap: 16px; }
 .footer-links a { color: #e2ecea; }
 .footer-links a:hover { color: #ffffff; }
-.analytics-actions { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
-.privacy-copy { padding-block: 2rem; }
-@media print { .analytics-actions { display: none; } }
 
 @media (max-width: 760px) {
   .container, .narrow { width: min(calc(100% - 28px), var(--max)); }

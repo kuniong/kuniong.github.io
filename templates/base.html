@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="referrer" content="strict-origin">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; script-src 'self'; img-src 'self' data:">
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}">
   <meta name="author" content="Hung Q. Nguyen">
@@ -40,10 +41,9 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© <span data-current-year></span> Hung Q. Nguyen</span>
-      <span class="footer-links"><a href="https://github.com/kuniong" rel="me">GitHub</a><a href="https://orcid.org/0000-0001-8934-0113" rel="me">ORCID</a><a href="mailto:nguyen.quoc.hung.xu@alumni.tsukuba.ac.jp">Email</a><a href="/privacy/#analytics-settings">Privacy &amp; analytics</a></span>
+      <span class="footer-links"><a href="https://github.com/kuniong" rel="me">GitHub</a><a href="https://orcid.org/0000-0001-8934-0113" rel="me">ORCID</a><a href="mailto:nguyen.quoc.hung.xu@alumni.tsukuba.ac.jp">Email</a></span>
     </div>
   </footer>
   <script src="/assets/js/main.js?v={{ asset_version }}" defer></script>
-  <script src="/assets/js/analytics.js?v={{ asset_version }}" defer></script>
 </body>
 </html>

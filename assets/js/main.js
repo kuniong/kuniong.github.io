@@ -43,4 +43,26 @@
   document.querySelectorAll('[data-current-year]').forEach((node) => {
     node.textContent = new Date().getFullYear();
   });
+
+  // Retire this site's former analytics identifiers. No replacement identifier or network request.
+  if (location.origin === 'https://kuniong.github.io') {
+    const key = 'hqn:analytics-consent:v1';
+    const streamCookie = '_ga_9V2LG2KYKD';
+    let wasEnabled = false;
+    try {
+      const saved = localStorage.getItem(key);
+      localStorage.removeItem(key);
+      wasEnabled = saved !== null && JSON.parse(saved)?.value === 'granted';
+    } catch { /* Storage may be unavailable. */ }
+    try {
+      const names = document.cookie.split(';').map(c => c.trim().split('=')[0]);
+      if (wasEnabled || names.includes(streamCookie)) {
+        for (const name of ['_ga', streamCookie].filter(n => names.includes(n))) {
+          const expired = name + '=; Max-Age=0; Path=/; SameSite=Lax; Secure';
+          document.cookie = expired;
+          document.cookie = expired + '; Domain=' + location.hostname;
+        }
+      }
+    } catch { /* Cookies may be blocked. */ }
+  }
 })();
