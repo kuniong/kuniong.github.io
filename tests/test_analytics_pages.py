@@ -18,7 +18,7 @@ class Elements(HTMLParser):
 
 
 class AnalyticsPages(unittest.TestCase):
-    def test_shared_consent_controls(self):
+    def test_no_banner_and_privacy_only_controls(self):
         pages = [p for p in ROOT.rglob("*.html") if "templates" not in p.relative_to(ROOT).parts]
         self.assertIn(ROOT / "404.html", pages)
         self.assertIn(ROOT / "privacy/index.html", pages)
@@ -28,9 +28,14 @@ class AnalyticsPages(unittest.TestCase):
                 scripts = [urlsplit(a["src"]) for t, a in tags if t == "script" and "src" in a]
                 self.assertEqual(sum(s.path == "/assets/js/analytics.js" for s in scripts), 1)
                 self.assertTrue(all(not s.netloc for s in scripts), "No third-party script before consent")
-                self.assertEqual(sum("data-analytics-settings" in a for _, a in tags), 1)
-                self.assertEqual(sorted(a["data-choice"] for _, a in tags if "data-choice" in a), ["denied", "granted"])
-                self.assertTrue(any(a.get("href") == "/privacy/" for _, a in tags))
+                self.assertFalse(any(a.get("id") == "analytics-choice" for _, a in tags))
+                self.assertTrue(any(a.get("href") == "/privacy/#analytics-settings" for _, a in tags))
+                is_privacy = page == ROOT / "privacy/index.html"
+                self.assertEqual(sum("data-analytics-controls" in a for _, a in tags), int(is_privacy))
+                self.assertEqual(sorted(a["data-choice"] for _, a in tags if "data-choice" in a),
+                                 ["denied", "granted"] if is_privacy else [])
+                if is_privacy:
+                    self.assertTrue(any(a.get("id") == "analytics-settings" for _, a in tags))
 
     def test_publication_links_can_be_measured_natively(self):
         links = [urlsplit(a["href"]) for t, a in Elements(ROOT / "publications/index.html").tags if t == "a" and "href" in a]

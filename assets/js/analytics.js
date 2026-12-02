@@ -1,8 +1,9 @@
 // Basic opt-in: the local controls work without loading anything from Google.
 (() => {
-  const panel = document.getElementById('analytics-choice');
-  if (!panel || panel.dataset.ready) return;
-  panel.dataset.ready = 'true';
+  if (document.documentElement.dataset.analyticsReady) return;
+  document.documentElement.dataset.analyticsReady = 'true';
+  // Only the privacy page renders preferences. Consent enforcement runs on every page.
+  const controls = document.querySelector('[data-analytics-controls]');
 
   const id = 'G-9V2LG2KYKD';
   const key = 'hqn:analytics-consent:v1';
@@ -14,11 +15,8 @@
   const safeQuery = [...new URLSearchParams(location.search)].every(([k, v]) =>
     (/^utm_(source|medium|campaign|id|content|term)$/.test(k) && /^[\w .~-]{1,100}$/.test(v)) ||
     (/^(v|gtm_debug)$/.test(k) && /^\d{1,16}$/.test(v)));
-  const settings = document.querySelector('[data-analytics-settings]');
-  const allow = panel.querySelector('[data-choice="granted"]');
-  const status = panel.querySelector('[data-analytics-status]');
+  const status = controls?.querySelector('[data-analytics-status]');
   let started = false;
-  let openedFromFooter = false;
   window[disable] = true;
 
   function readChoice() {
@@ -67,11 +65,14 @@
     const choice = readChoice();
     const blocked = !production || navigator.globalPrivacyControl === true;
     const enabled = !blocked && safeQuery && choice === 'granted';
-    allow.disabled = blocked;
-    status.textContent = !production ? 'Analytics is disabled on previews.' :
-      blocked ? 'Your browser’s Global Privacy Control keeps analytics off.' :
-      !safeQuery ? 'Analytics is paused on this URL to avoid collecting unfamiliar query parameters.' :
-      enabled ? 'Current setting: on.' : 'Current setting: off.';
+    if (controls) {
+      controls.querySelector('[data-choice="granted"]').disabled = blocked;
+      status.textContent = !production ? 'Analytics is disabled on previews.' :
+        blocked ? 'Your browser’s Global Privacy Control keeps analytics off.' :
+        !safeQuery ? 'Analytics is paused on this URL to avoid collecting unfamiliar query parameters.' :
+        enabled ? 'Current setting: on.' : 'Current setting: off.';
+      controls.hidden = false;
+    }
     if (enabled) start();
     else {
       window[disable] = true;
@@ -79,16 +80,9 @@
       // Unload the previously authorized Google tag, including its automatic event listeners.
       if (started) { location.reload(); return; }
     }
-    panel.hidden = blocked || choice !== null;
   }
 
-  settings.hidden = false;
-  settings.addEventListener('click', () => {
-    openedFromFooter = true;
-    panel.hidden = false;
-    panel.focus();
-  });
-  panel.addEventListener('click', (event) => {
+  controls?.addEventListener('click', (event) => {
     const value = event.target.closest('button')?.dataset.choice;
     if (!['granted', 'denied'].includes(value)) return;
     try {
@@ -102,11 +96,6 @@
       return;
     }
     sync();
-    if (panel.hidden) {
-      if (openedFromFooter) settings.focus();
-      else document.getElementById('main').focus({ preventScroll: true });
-      openedFromFooter = false;
-    }
   });
   window.addEventListener('storage', (event) => {
     if (event.key === key || event.key === null) sync();

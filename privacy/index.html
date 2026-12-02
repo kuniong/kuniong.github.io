@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://kuniong.github.io/privacy/">
   <link rel="canonical" href="https://kuniong.github.io/privacy/">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/css/main.css?v=565fb63a32">
+  <link rel="stylesheet" href="/assets/css/main.css?v=636bd5b4d0">
 </head>
 <body class="">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,26 +35,22 @@
     </div>
   </header>
 
-  <section id="analytics-choice" class="analytics-choice" aria-labelledby="analytics-heading" tabindex="-1" hidden>
-    <div class="container">
-      <h2 id="analytics-heading">Optional website analytics</h2>
-      <p>May I use Google Analytics cookies to understand visits, traffic sources, DOI clicks and PDF downloads? You can use the whole site without analytics. <a href="/privacy/">Privacy notice</a></p>
-      <p data-analytics-status></p>
-      <div class="analytics-actions">
-        <button type="button" class="button" data-choice="denied">Decline analytics</button>
-        <button type="button" class="button" data-choice="granted">Allow analytics</button>
-      </div>
-    </div>
-  </section>
-
   <main id="main" tabindex="-1">
 <section class="page-hero"><div class="container"><h1>Privacy and analytics</h1>
   <p class="lead">You can read every page without enabling analytics.</p>
 </div></section>
 <article class="narrow case-copy privacy-copy">
-  <h2>Your choice</h2>
-  <p>This personal website, maintained by Hung Q. Nguyen, does not contact Google Analytics unless you select <strong>Allow analytics</strong>. Declining is just as easy. Use <strong>Analytics settings</strong> in the footer to review or withdraw your choice at any time. Your choice is stored in this browser for up to 180 days. Clearing site data resets it. A Global Privacy Control signal keeps analytics off.</p>
+  <h2 id="analytics-settings">Analytics settings</h2>
+  <p>Analytics is off by default. You can browse without making a choice. If you allow analytics, I use Google Analytics cookies to understand visits, traffic sources, DOI clicks and PDF downloads. Return here through <strong>Privacy &amp; analytics</strong> in the footer to change or withdraw your choice.</p>
+  <div data-analytics-controls hidden>
+    <p data-analytics-status role="status"></p>
+    <div class="analytics-actions">
+      <button type="button" class="button" data-choice="denied">Turn analytics off</button>
+      <button type="button" class="button" data-choice="granted">Allow analytics</button>
+    </div>
+  </div>
   <noscript><p>JavaScript is disabled, so Google Analytics does not run.</p></noscript>
+  <p>Your choice is remembered in this browser for up to 180 days. Clearing site data resets it. A Global Privacy Control signal keeps analytics off.</p>
   <h2>What is measured, and why?</h2>
   <p>With your permission, this site uses standard Google Analytics 4 to understand which research people read and how they find it. Google processes page views, visits, referral and campaign information, device and browser information, approximate location, and interactions such as outbound DOI link clicks and clicks on PDF links. A download event means a link was clicked, not that a file was saved or read.</p>
   <p>Analytics is paused on URLs with unfamiliar query parameters. Ordinary campaign tags may be measured; please do not put personal information in campaign links.</p>
@@ -68,10 +64,10 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>© <span data-current-year></span> Hung Q. Nguyen</span>
-      <span class="footer-links"><a href="https://github.com/kuniong" rel="me">GitHub</a><a href="https://orcid.org/0000-0001-8934-0113" rel="me">ORCID</a><a href="mailto:nguyen.quoc.hung.xu@alumni.tsukuba.ac.jp">Email</a><a href="/privacy/">Privacy</a><button type="button" data-analytics-settings aria-controls="analytics-choice" hidden>Analytics settings</button></span>
+      <span class="footer-links"><a href="https://github.com/kuniong" rel="me">GitHub</a><a href="https://orcid.org/0000-0001-8934-0113" rel="me">ORCID</a><a href="mailto:nguyen.quoc.hung.xu@alumni.tsukuba.ac.jp">Email</a><a href="/privacy/#analytics-settings">Privacy &amp; analytics</a></span>
     </div>
   </footer>
-  <script src="/assets/js/main.js?v=565fb63a32" defer></script>
-  <script src="/assets/js/analytics.js?v=565fb63a32" defer></script>
+  <script src="/assets/js/main.js?v=636bd5b4d0" defer></script>
+  <script src="/assets/js/analytics.js?v=636bd5b4d0" defer></script>
 </body>
 </html>
