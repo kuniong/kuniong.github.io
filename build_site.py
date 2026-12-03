@@ -28,6 +28,14 @@ PUBLICATIONS = [
     {
         "year": "2026",
         "category": "journal",
+        "title": "Subgame Perfect Nash Equilibria in Observable Supermodular Queueing Games via Fixed-Point Iteration",
+        "authors": 'Hung Q. Nguyen and <a href="https://www.sk.tsukuba.ac.jp/~tuan/">Tuan Phung-Duc</a>',
+        "venue": "Queueing Systems, 2026 (to appear)",
+        "note": "Studies how to find subgame perfect Nash equilibria in observable supermodular queueing games using fixed-point iteration.",
+    },
+    {
+        "year": "2026",
+        "category": "journal",
         "title": "Opt-In Queue Regulation via Coarse Correlated Equilibrium",
         "authors": "Hung Q. Nguyen",
         "venue": "European Journal of Operational Research, 2026 (in press)",
@@ -298,7 +306,7 @@ def build_home() -> None:
           <a href="https://github.com/kuniong">GitHub</a>
           <a href="/cv/">CV</a>
         </div>
-        <div class="updated"><strong>Personal website notice:</strong> All statements and opinions expressed on this website are my own. They do not represent the official views of my employer or any affiliated organization.<br>Last updated: November 2026</div>
+        <div class="updated"><strong>Personal website notice:</strong> All statements and opinions expressed on this website are my own. They do not represent the official views of my employer or any affiliated organization.<br>Last updated: 12/2026</div>
       </div>
     </section>
 
@@ -352,6 +360,7 @@ def build_home() -> None:
       <div class="container">
         <h2>News</h2>
         <ul class="news-list">
+          <li><span class="news-date">2026.12</span><span>My paper “Subgame Perfect Nash Equilibria in Observable Supermodular Queueing Games via Fixed-Point Iteration,” coauthored with Prof. <a href="https://www.sk.tsukuba.ac.jp/~tuan/">Tuan Phung-Duc</a>, has been accepted for publication in <em>Queueing Systems</em>.</span></li>
           <li><span class="news-date">2026.11</span><span>The paper “Opt-In Queue Regulation via Coarse Correlated Equilibrium” has been accepted for publication in <em>European Journal of Operational Research</em>.</span></li>
           <li><span class="news-date">2026.09</span><span>Granted the 16th Research Encourage Award for Young Researchers of the Operations Research Society of Japan.</span></li>
           <li><span class="news-date">2026.08</span><span>New paper titled "Minimax Access Regulation under Strategic Adversarial Arrivals" accepted in <em>International Transactions in Operational Research (ITOR)</em>.</span></li>
