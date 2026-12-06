@@ -8,7 +8,7 @@ The design is intentionally academic and restrained: clear typography, simple na
 
 ## Site structure
 
-- **Home** — short academic profile, research interests, selected publications, selected applied research, news, and contact
+- **Home** — short academic profile, research interests, news, and contact
 - **Research** — three connected research themes with related papers and projects
 - **Publications** — filterable publication list with brief contribution notes
 - **Projects** — selected applied and industrial research at a confidentiality-safe level

@@ -331,33 +331,6 @@ def build_home() -> None:
 
     <section class="academic-section">
       <div class="container">
-        <h2>Selected Publications</h2>
-        <ul class="selected-list">
-          <li><div class="item-title"><a href="/work/speed-enforcement/">Learning to allocate automated speed enforcement: An observational policy optimization framework with reinforcement learning</a></div><div class="item-meta">Case Studies on Transport Policy, 2026 · <a href="/work/speed-enforcement/">Research story ↗</a></div></li>
-          <li><div class="item-title"><a href="/work/matching-queue/">Subgame perfect Nash equilibrium analysis in a two-population strategic matching queue with nonzero matching times</a></div><div class="item-meta">Operations Research Letters, 2025 · <a href="/work/matching-queue/">Research story ↗</a></div></li>
-          <li><div class="item-title"><a href="/work/passenger-taxi/">Strategic customer behavior and optimal policies in a passenger–taxi double-ended queueing system</a></div><div class="item-meta">Queueing Systems, 2022 · <a href="/work/passenger-taxi/">Research story ↗</a></div></li>
-          <li><div class="item-title"><a href="/work/supply-demand/">Supply–demand equilibria and multivariate optimization of social welfare in double-ended queueing systems</a></div><div class="item-meta">Computers &amp; Industrial Engineering, 2022 · <a href="/work/supply-demand/">Research story ↗</a></div></li>
-        </ul>
-        <p><a href="/publications/">Complete publication list →</a></p>
-      </div>
-    </section>
-
-    <section class="academic-section">
-      <div class="container">
-        <h2>Selected Applied Research</h2>
-        <p class="section-note">Industrial work is described at a deliberately high level. Client identities, proprietary data, operational parameters, and non-public performance results are not disclosed.</p>
-        <div class="two-column-list">
-          <!-- Reservoir operations is hidden for now; retain the entry for possible future use.
-          <div class="simple-entry"><h3><a href="/work/reservoir-operations/">Reservoir operations under uncertainty</a></h3><p>Forecasting, simulation, and optimization for multi-objective operational decision support.</p></div>
-          -->
-          <div class="simple-entry"><h3><a href="/work/inventory-optimization/">Inventory optimization at scale</a></h3><p>Scalable model selection and optimization for heterogeneous multi-item inventory systems.</p></div>
-        </div>
-        <p><a href="/projects/">More projects →</a></p>
-      </div>
-    </section>
-
-    <section class="academic-section">
-      <div class="container">
         <h2>News</h2>
         <ul class="news-list">
           <li><span class="news-date">2026.12</span><span>My paper “Subgame Perfect Nash Equilibria in Observable Supermodular Queueing Games via Fixed-Point Iteration,” coauthored with Prof. <a href="https://www.sk.tsukuba.ac.jp/~tuan/">Tuan Phung-Duc</a>, has been accepted for publication in <em>Queueing Systems</em>.</span></li>
