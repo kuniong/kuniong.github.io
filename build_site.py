@@ -34,11 +34,15 @@ PUBLICATIONS = [
         "note": "Studies how to find subgame perfect Nash equilibria in observable supermodular queueing games using fixed-point iteration.",
     },
     {
-        "year": "2026",
+        "year": "2027",
         "category": "journal",
         "title": "Opt-In Queue Regulation via Coarse Correlated Equilibrium",
         "authors": "Hung Q. Nguyen",
-        "venue": "European Journal of Operational Research, 2026 (in press)",
+        "venue": Markup(
+            'European Journal of Operational Research, '
+            '<a href="https://www.sciencedirect.com/journal/european-journal-of-operational-research/vol/337/issue/3/part/PC">'
+            'Volume 337, Issue 3, Part C</a>, pp. 4332–4347'
+        ),
         "note": "Examines opt-in queue regulation through coarse correlated equilibrium.",
         "doi": "https://doi.org/10.1016/j.ejor.2026.11.018",
         "code": "https://github.com/kuniong/coarse_correlated_equilibrium",
@@ -614,16 +618,6 @@ def build_cv() -> None:
           <div class="cv-entry"><div class="date">10/2017 — 09/2019</div><div><h3>M.A. in Economics, Tohoku University</h3><p>Graduate School of Economics and Management, Data Science Program.</p></div></div>
           <div class="cv-entry"><div class="date">08/2012 — 02/2017</div><div><h3>B.A. in Economics &amp; International Business, Foreign Trade University</h3><p>Graduated in the top 1% of the cohort.</p></div></div>
         </section>
-        <section class="cv-section"><h2>Selected publications</h2>
-          <ol class="cv-list">
-            <li>Hung Q. Nguyen (2026). Learning to allocate automated speed enforcement: An observational policy optimization framework with reinforcement learning. <em>Case Studies on Transport Policy</em>, <strong>25</strong>, 101855. <a href="https://doi.org/10.1016/j.cstp.2026.101855">doi:10.1016/j.cstp.2026.101855</a>.</li>
-            <li>Hung Q. Nguyen and Tuan Phung-Duc (2025). Subgame perfect Nash equilibrium analysis in a two-population strategic matching queue with nonzero matching times. <em>Operations Research Letters</em>, <strong>63</strong>, 107362. <a href="https://doi.org/10.1016/j.orl.2025.107362">doi:10.1016/j.orl.2025.107362</a>.</li>
-            <li>Hung Q. Nguyen and Tuan Phung-Duc (2022). Strategic customer behavior and optimal policies in a passenger–taxi double-ended queueing system with multiple access points and nonzero matching times. <em>Queueing Systems</em>, <strong>102</strong>, 481–508. <a href="https://doi.org/10.1007/s11134-022-09786-3">doi:10.1007/s11134-022-09786-3</a>.</li>
-            <li>Hung Q. Nguyen and Tuan Phung-Duc (2022). Supply–demand equilibria and multivariate optimization of social welfare in double-ended queueing systems. <em>Computers &amp; Industrial Engineering</em>, <strong>170</strong>, 108306. <a href="https://doi.org/10.1016/j.cie.2022.108306">doi:10.1016/j.cie.2022.108306</a>.</li>
-            <li>Hung Q. Nguyen and Tuan Phung-Duc (2022). A two-population game in observable double-ended queueing systems. <em>Operations Research Letters</em>, <strong>50</strong>(4), 407–414. <a href="https://doi.org/10.1016/j.orl.2022.05.004">doi:10.1016/j.orl.2022.05.004</a>.</li>
-          </ol>
-          <div class="pub-links"><a href="/publications/">Complete publication list ↗</a></div>
-        </section>
         <section class="cv-section"><h2>Awards</h2>
           <div class="cv-entry"><div class="date">09/2026</div><div><h3>16th Research Encourage Award for Young Researchers</h3><p>The Operations Research Society of Japan.</p></div></div>
           <div class="cv-entry"><div class="date">12/2025</div><div><h3>Digital Innovation R&amp;D Technology Award — 3rd Prize</h3><p>Hitachi, Ltd., Research &amp; Development Group.</p></div></div>
@@ -647,7 +641,7 @@ def build_cv() -> None:
       </div>
     </div></section>
     """
-    render("cv", title="CV — Hung Q. Nguyen", description="Web curriculum vitae for Hung Q. Nguyen: research, education, appointments, publications, awards, funding, and peer-review activities.", current="cv", body=body, body_class="cv-page")
+    render("cv", title="CV — Hung Q. Nguyen", description="Web curriculum vitae for Hung Q. Nguyen: research, education, appointments, awards, funding, and peer-review activities.", current="cv", body=body, body_class="cv-page")
 
 
 def case_page(slug: str, *, case_type: str, title: str, lead: str, meta: list[str], copy: str, aside: str, current: str) -> None:
